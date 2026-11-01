@@ -43,6 +43,10 @@ These are deliberate differences from the original look. Compact density keeps t
 - **Split view borders, Firefox 158 style on every version.** Both pages keep a 1px border, so a page never changes size when you click between them; the focused page's border turns the focus colour, with a 1px focus outline outside it. Borders use the same colour as the other islands (Firefox's own is translucent and nearly invisible on dark pages). The focused page moves by 1px when focus changes, to keep the gaps exact.
 - **Split view layout.** The two pages fill the area of a single page (155 added an extra gap on their outer side). In a normal window both pages are rounded and bordered on every side. Maximized, like a single page, they keep borders and rounded corners only on their inner edges, not where they meet the screen. In fullscreen they have no rounded corners.
 
+### Firefox bug fixes
+
+- **Tab group line next to a split view.** With vertical tabs expanded, a split view inside a tab group sits 0.25px further in than the group's other tabs, so on 1x (non-Retina) screens the group's coloured line steps by 1px next to it. This is a Firefox bug (seen on 159, 160 and 161); the mod corrects the margin. On Firefox versions without the bug nothing changes.
+
 Colours are Firefox 155/156's: solid toolbar and sidebar blocks. Firefox 157 made those translucent and moved the toolbar gradient to the window background, so the CSS pins the older colours for the default theme. Installed themes keep their own colours.
 
 It only does something when Nova is on. Nova is on by default from Firefox 157. On Firefox 156, turn it on by setting `browser.nova.enabled` to `true` in `about:config`.

@@ -33,6 +33,8 @@
  *     pages, like a single page (155 inset split pages further). Maximized,
  *     they keep borders and rounded corners only on their inner edges.
  *   - Fullscreen: split pages have no rounded corners.
+ *   - Fixes a Firefox 159-161 bug: the tab group line steps by 1px next to
+ *     a split view on 1x screens (see "Firefox bug fixes").
  *
  * Everything is inside -moz-pref("browser.nova.enabled"): it does nothing
  * unless Nova is enabled.
@@ -718,6 +720,18 @@
         margin-inline-end: calc(var(--sidebar-launcher-collapsed-width) + var(--nova-islands-gap)) !important;
       }
     }
+  }
+
+  /* ---- Firefox bug fixes ----------------------------------------------- */
+
+  /* Expanded vertical tabs: a split view inside a tab group sits 0.25px
+   * further in than the group's other tabs (Firefox 159-161). Its padding is
+   * rounded to the device pixel, but this margin subtracts the unrounded
+   * --space-xsmall, so on 1x screens the group line steps by 1px next to the
+   * split view. Subtract the rounded padding instead. The fallback keeps
+   * Firefox's own value where --split-view-wrapper-padding doesn't exist. */
+  #tabbrowser-tabs[orient="vertical"][expanded] tab-group > tab-split-view-wrapper {
+    margin-inline-start: calc(var(--space-medium) + var(--tab-margin-inline-inner) - var(--split-view-wrapper-padding, var(--space-xsmall))) !important;
   }
 
   /* ---- Customize mode -------------------------------------------------- */
