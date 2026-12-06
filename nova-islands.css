@@ -34,10 +34,11 @@
  *     they keep borders and rounded corners only on their inner edges.
  *   - Fullscreen: split pages have no rounded corners.
  *   - Fixes a Firefox 159-161 bug: the tab group line steps by 1px next to
- *     a split view on 1x screens (see "Firefox bug fixes").
+ *     a split view on 1x screens (see "Firefox bug fixes", at the end).
  *
- * Everything is inside -moz-pref("browser.nova.enabled"): it does nothing
- * unless Nova is enabled.
+ * Everything except the Firefox bug fixes is inside
+ * -moz-pref("browser.nova.enabled"): it does nothing unless Nova is enabled.
+ * The bug fixes apply whether Nova is on or off.
  *
  * userChrome styles are user-origin; without !important they lose to the
  * browser's own rules, hence !important everywhere.
@@ -722,18 +723,6 @@
     }
   }
 
-  /* ---- Firefox bug fixes ----------------------------------------------- */
-
-  /* Expanded vertical tabs: a split view inside a tab group sits 0.25px
-   * further in than the group's other tabs (Firefox 159-161). Its padding is
-   * rounded to the device pixel, but this margin subtracts the unrounded
-   * --space-xsmall, so on 1x screens the group line steps by 1px next to the
-   * split view. Subtract the rounded padding instead. The fallback keeps
-   * Firefox's own value where --split-view-wrapper-padding doesn't exist. */
-  #tabbrowser-tabs[orient="vertical"][expanded] tab-group > tab-split-view-wrapper {
-    margin-inline-start: calc(var(--space-medium) + var(--tab-margin-inline-inner) - var(--split-view-wrapper-padding, var(--space-xsmall))) !important;
-  }
-
   /* ---- Customize mode -------------------------------------------------- */
 
   /* Float as a rounded card matching the content area. */
@@ -752,4 +741,17 @@
       border-block-end: none !important;
     }
   }
+}
+
+/* ---- Firefox bug fixes (Nova on or off) -------------------------------- */
+
+/* Expanded vertical tabs: a split view inside a tab group sits 0.25px
+ * further in than the group's other tabs (Firefox 159-161). Its padding is
+ * rounded to the device pixel, but this margin subtracts the unrounded
+ * --space-xsmall, so on 1x screens the group line steps by 1px next to the
+ * split view. Subtract the rounded padding instead. The fallback keeps
+ * Firefox's own value where --split-view-wrapper-padding doesn't exist.
+ * Firefox's rule applies whether Nova is on or off, so this one does too. */
+#tabbrowser-tabs[orient="vertical"][expanded] tab-group > tab-split-view-wrapper {
+  margin-inline-start: calc(var(--space-medium) + var(--tab-margin-inline-inner) - var(--split-view-wrapper-padding, var(--space-xsmall))) !important;
 }
