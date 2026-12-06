@@ -45,7 +45,7 @@ These are deliberate differences from the original look. Compact density keeps t
 
 ### Firefox bug fixes
 
-- **Tab group line next to a split view.** With vertical tabs expanded, a split view inside a tab group sits 0.25px further in than the group's other tabs, so on 1x (non-Retina) screens the group's coloured line steps by 1px next to it. This is a Firefox bug (seen on 159, 160 and 161); the mod corrects the margin. On Firefox versions without the bug nothing changes.
+- **Tab group line next to a split view.** With vertical tabs expanded on 1x (non-Retina) screens, or collapsed on 2x (Retina) screens, a split view inside a tab group sits slightly off the group's other tabs, so the group's coloured line steps by 1px next to it. This is a Firefox bug (seen on 159, 160 and 161); the mod corrects it. On Firefox versions without the bug nothing changes.
 
 Colours are Firefox 155/156's: solid toolbar and sidebar blocks. Firefox 157 made those translucent and moved the toolbar gradient to the window background, so the CSS pins the older colours for the default theme. Installed themes keep their own colours.
 
@@ -138,7 +138,7 @@ user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 
 Tested on MacOS Sequoia and Windows 11
 
-Last checked on macOS with Firefox 156, 157, 158 (beta) and 159 (Nightly): vertical and horizontal tabs, normal, compact and touch density, split view, sidebar panels, docked DevTools, maximized and fullscreen windows.
+Last checked on macOS with Firefox 156, 157, 158 (beta), 159 (Nightly) and 161 (tab group line fixes only): vertical and horizontal tabs, normal, compact and touch density, split view, sidebar panels, docked DevTools, maximized and fullscreen windows.
 
 Firefox changes its interface code often, so a future release can break this. If it does, please open an issue.
 
