@@ -34,7 +34,8 @@
  *     they keep borders and rounded corners only on their inner edges.
  *   - Fullscreen: split pages have no rounded corners.
  *   - Fixes a Firefox 159-161 bug: the tab group line steps by 1px next to
- *     a split view on 1x screens (see "Firefox bug fixes", at the end).
+ *     a split view (expanded tabs on 1x screens, collapsed tabs on 2x
+ *     screens; see "Firefox bug fixes", at the end).
  *
  * Everything except the Firefox bug fixes is inside
  * -moz-pref("browser.nova.enabled"): it does nothing unless Nova is enabled.
@@ -754,4 +755,16 @@
  * Firefox's rule applies whether Nova is on or off, so this one does too. */
 #tabbrowser-tabs[orient="vertical"][expanded] tab-group > tab-split-view-wrapper {
   margin-inline-start: calc(var(--space-medium) + var(--tab-margin-inline-inner) - var(--split-view-wrapper-padding, var(--space-xsmall))) !important;
+}
+
+/* Collapsed vertical tabs: the same bug in the group line's own offset. The
+ * split view's tabs start at --split-view-tab-strip-inset, which is rounded
+ * to the device pixel, but the line subtracts the unrounded
+ * --tab-margin-inline-inner (0.75rem = 8.25px on macOS), so it sits 0.25px
+ * off the group's other tabs: 0.5 device pixels on 2x screens, enough for the
+ * line to step by one device pixel. Subtract the rounded inset (minus the
+ * pill offset that Firefox adds on purpose) instead. The fallbacks give back
+ * Firefox's own value where --split-view-tab-strip-inset doesn't exist. */
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) tab-group > tab-split-view-wrapper > .tabbrowser-tab .tab-group-line {
+  inset-inline-start: calc(var(--tab-collapsed-split-pill-offset, 0px) - var(--split-view-tab-strip-inset, calc(var(--tab-margin-inline-inner) + var(--tab-collapsed-split-pill-offset, 0px))) + 2px) !important;
 }
